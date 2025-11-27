@@ -1,0 +1,22 @@
+name: Build Mac App
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+      - name: Build .app
+        run: pyinstaller --onefile --windowed --name "Quản Lý Chi Tiêu" quanlichitieu.py
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quan-Ly-Chi-Tieu-Mac-app
+          path: dist/*.app
